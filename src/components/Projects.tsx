@@ -151,7 +151,7 @@ const projects = [
     title: "Green Veggies",
     descriptionKey: "projects.greenVeggiesDescription",
     roleKey: "projects.greenVeggiesRole",
-    image: "/images/projects/green-veggies.jpg",
+    image: "/images/projects/greenveggies.png",
     tags: ["Grocery", "E-commerce", "Admin Dashboard"],
     codeLink: "https://github.com/Pkkoi1/GreenVeggies_FE",
   },
