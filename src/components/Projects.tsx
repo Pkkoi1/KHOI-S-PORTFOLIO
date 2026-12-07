@@ -31,6 +31,7 @@ const ProjectCard = ({ project, index, t }: ProjectCardProps) => {
   const [spotlight, setSpotlight] = useState({ x: 50, y: 50 });
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageFailed, setImageFailed] = useState(false);
 
   const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
     if (event.pointerType === "touch") return;
@@ -59,11 +60,12 @@ const ProjectCard = ({ project, index, t }: ProjectCardProps) => {
     >
       <div className="project-image relative aspect-[16/9] overflow-hidden border-b border-dark-700 bg-gradient-to-br from-primary-500/15 via-dark-900 to-pink-500/15">
         <div
-          className={`project-image-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 text-center text-slate-400 ${imageLoaded ? "opacity-0" : "opacity-100"}`}
+          className={`project-image-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 text-center ${imageFailed ? "text-rose-300" : "text-slate-400"} ${imageLoaded ? "opacity-0" : "opacity-100"}`}
         >
           <FaImage className="text-3xl" aria-hidden="true" />
-          <span className="text-sm">{t("projects.imagePlaceholder")}</span>
-          <span className="text-xs text-slate-500">{project.image}</span>
+          <span className="text-sm">
+            {t(imageFailed ? "projects.imageError" : "projects.imageLoading")}
+          </span>
         </div>
         <img
           src={project.image}
@@ -71,6 +73,7 @@ const ProjectCard = ({ project, index, t }: ProjectCardProps) => {
           className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-300 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
           onLoad={() => setImageLoaded(true)}
           onError={(event: SyntheticEvent<HTMLImageElement>) => {
+            setImageFailed(true);
             event.currentTarget.style.display = "none";
           }}
         />
@@ -135,7 +138,7 @@ const projects = [
     title: "AppChat Sophy",
     descriptionKey: "projects.appChatDescription",
     roleKey: "projects.appChatRole",
-    image: "/images/projects/appchat-sophy.jpg",
+    image: "/images/projects/sophy.png",
     tags: [
       "React Native",
       "Node.js",

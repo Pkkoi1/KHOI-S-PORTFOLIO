@@ -20,8 +20,7 @@ const Contact = () => {
     subject: "",
     message: "",
   });
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState<"success" | null>(null);
+  const [submitStatus, setSubmitStatus] = useState<"opened" | null>(null);
   const { t } = useLanguage();
 
   const handleChange = (
@@ -33,19 +32,14 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    setIsSubmitting(false);
-    setSubmitStatus("success");
-    setFormData({ name: "", email: "", subject: "", message: "" });
-
-    setTimeout(() => setSubmitStatus(null), 5000);
+    const subject = encodeURIComponent(formData.subject);
+    const body = encodeURIComponent(
+      `${t("contact.name")}: ${formData.name}\n${t("contact.email")}: ${formData.email}\n\n${formData.message}`,
+    );
+    window.location.href = `mailto:kkoi.pm134@gmail.com?subject=${subject}&body=${body}`;
+    setSubmitStatus("opened");
   };
 
   const contactInfo = [
@@ -166,19 +160,12 @@ const Contact = () => {
               <button
                 type="submit"
                 className="btn btn-primary w-full"
-                disabled={isSubmitting}
               >
-                {isSubmitting ? (
-                  t("contact.sending")
-                ) : (
-                  <>
-                    {t("contact.send")} <FaPaperPlane />
-                  </>
-                )}
+                {t("contact.send")} <FaPaperPlane />
               </button>
-              {submitStatus === "success" && (
+              {submitStatus === "opened" && (
                 <div className="text-center text-green-400 font-medium animate-fade-in">
-                  {t("contact.success")}
+                  {t("contact.emailOpened")}
                 </div>
               )}
             </div>

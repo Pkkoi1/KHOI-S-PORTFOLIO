@@ -90,6 +90,10 @@
     @apply relative before:absolute before:inset-0 before:rounded-2xl before:bg-gradient-to-r before:from-primary-500/20 before:to-pink-500/20 before:opacity-0 before:blur-2xl before:transition-opacity before:duration-500 hover:before:opacity-100;
   }
 
+  .card-glow::before {
+    pointer-events: none;
+  }
+
   .project-card {
     isolation: isolate;
     transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));

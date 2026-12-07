@@ -1,5 +1,8 @@
 export const translations = {
   vi: {
+    common: {
+      backToTop: 'Lên đầu trang',
+    },
     nav: {
       home: 'Trang chủ',
       about: 'Giới thiệu',
@@ -36,6 +39,8 @@ export const translations = {
       demo: 'Demo',
       code: 'Code',
       imagePlaceholder: 'Thêm ảnh dự án',
+      imageLoading: 'Đang tải ảnh dự án…',
+      imageError: 'Không thể tải ảnh dự án',
       role: 'Vai trò',
       studyShareDescription: 'Nền tảng chia sẻ tài liệu học tập, hỗ trợ tải lên, lưu, chia sẻ và quản lý tài liệu cũng như người dùng. Tích hợp AI để kiểm duyệt tài liệu, phát hiện đạo văn và dùng điểm đóng góp để kiểm soát việc chia sẻ, tải xuống.',
       studyShareRole: 'Phát triển giao diện người dùng và quản trị; thiết kế UI/UX, thiết kế cơ sở dữ liệu và hỗ trợ một phần API.',
@@ -55,7 +60,7 @@ export const translations = {
       message: 'Tin nhắn',
       send: 'Gửi tin nhắn',
       sending: 'Đang gửi...',
-      success: 'Cảm ơn bạn! Tin nhắn đã được gửi thành công.',
+      emailOpened: 'Ứng dụng email đã mở. Hãy kiểm tra và gửi thư để hoàn tất.',
     },
     footer: {
       rights: 'All rights reserved.',
@@ -66,6 +71,9 @@ export const translations = {
     },
   },
   en: {
+    common: {
+      backToTop: 'Back to top',
+    },
     nav: {
       home: 'Home',
       about: 'About',
@@ -102,6 +110,8 @@ export const translations = {
       demo: 'Demo',
       code: 'Code',
       imagePlaceholder: 'Add a project image',
+      imageLoading: 'Loading project image…',
+      imageError: 'Could not load project image',
       role: 'Role',
       studyShareDescription: 'A learning-material sharing platform for uploading, saving, sharing, and managing documents and users. It integrates AI for document moderation and plagiarism detection, with a contribution-points system to manage sharing and downloads.',
       studyShareRole: 'Built the user and admin interfaces, designed the UI/UX and database, and supported some API development.',
@@ -121,7 +131,7 @@ export const translations = {
       message: 'Message',
       send: 'Send Message',
       sending: 'Sending...',
-      success: 'Thank you! Your message has been sent successfully.',
+      emailOpened: 'Your email app is open. Review and send the message to finish.',
     },
     footer: {
       rights: 'All rights reserved.',
