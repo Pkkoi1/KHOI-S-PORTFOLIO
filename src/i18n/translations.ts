@@ -10,13 +10,13 @@ export const translations = {
     hero: {
       greeting: 'Xin chào, tôi là',
       title: 'Lập trình viên Front-end & UI/UX Designer',
-      description: 'Tôi tạo ra những trải nghiệm số tuyệt vi với code clean và thiết kế đẹp mắt',
+      description: 'Tôi mong muốn bắt đầu sự nghiệp ở vị trí Front-end hoặc Full-stack Developer, tiếp tục học hỏi và đóng góp vào những sản phẩm hữu ích.',
       viewProjects: 'Xem dự án',
       contact: 'Liên hệ',
     },
     about: {
       title: 'Giới thiệu',
-      description1: 'Tôi vừa tốt nghiệp chuyên ngành Kỹ thuật phần mềm, chuyên sâu phát triển Front-end với TypeScript và ReactJS. Là một người học chủ động với tư duy logic tốt và trách nhiệm cao. Có kinh nghiệm áp dụng AI vào phát triển phần mềm (xây dựng AI chatbots, tối ưu quy trình, viết tài liệu, phân tích yêu cầu). Đang tìm kiếm cơ hội làm việc trong môi trường chuyên nghiệp để tích lũy kinh nghiệm thực tế.',
+      description1: 'Tôi vừa tốt nghiệp chuyên ngành Kỹ thuật phần mềm, định hướng phát triển Front-end với ReactJS và TypeScript. Tôi đang tìm kiếm vị trí Front-end Developer cấp Junior hoặc Intern, nơi có thể đóng góp vào sản phẩm thực tế, phát triển kỹ năng chuyên môn và học hỏi trong môi trường chuyên nghiệp. Tôi cũng có kinh nghiệm ứng dụng AI vào phát triển phần mềm như xây dựng chatbot, tối ưu quy trình, viết tài liệu và phân tích yêu cầu.',
       description2: '',
       emailLabel: 'Email',
       githubLabel: 'GitHub',
@@ -76,13 +76,13 @@ export const translations = {
     hero: {
       greeting: 'Hello, I am',
       title: 'Front-end Developer & UI/UX Designer',
-      description: 'I create exceptional digital experiences with clean code and beautiful design',
+      description: 'I am looking to begin my career as a Front-end or Full-stack Developer, keep learning, and contribute to useful products.',
       viewProjects: 'View Projects',
       contact: 'Contact',
     },
     about: {
       title: 'About Me',
-      description1: 'I recently graduated with a degree in Software Engineering, specializing in Front-End development with TypeScript and ReactJS. A proactive learner with strong logical thinking and high responsibility. Experienced in applying AI to software development (building AI chatbots, optimizing workflows, writing documentation, analyzing requirements). Seeking an opportunity to work in a professional environment to gain hands-on experience.',
+      description1: 'I recently graduated with a degree in Software Engineering and focus on Front-end development with ReactJS and TypeScript. I am seeking a Junior or Intern Front-end Developer role where I can contribute to real products, grow my technical skills, and learn in a professional environment. I also have experience applying AI to software development, including building chatbots, improving workflows, writing documentation, and analyzing requirements.',
       description2: '',
       emailLabel: 'Email',
       githubLabel: 'GitHub',

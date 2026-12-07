@@ -1,50 +1,71 @@
-import { useState } from 'react'
-import { FaEnvelope, FaPhone, FaMapMarkerAlt, FaPaperPlane } from 'react-icons/fa'
-import { useLanguage } from '../context/LanguageContext'
+import { useState, type ChangeEvent, type FormEvent } from "react";
+import {
+  FaEnvelope,
+  FaPhone,
+  FaMapMarkerAlt,
+  FaPaperPlane,
+} from "react-icons/fa";
+import { useLanguage } from "../context/LanguageContext";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    subject: '',
-    message: ''
-  })
-  const [isSubmitting, setIsSubmitting] = useState(false)
-  const [submitStatus, setSubmitStatus] = useState(null)
-  const { t } = useLanguage()
+  type FormData = {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  };
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<"success" | null>(null);
+  const { t } = useLanguage();
 
-  const handleChange = (e) => {
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
-    })
-  }
+      [e.target.name]: e.target.value,
+    });
+  };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-    setSubmitStatus(null)
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    setSubmitStatus(null);
 
     // Simulate form submission
-    await new Promise(resolve => setTimeout(resolve, 1500))
+    await new Promise((resolve) => setTimeout(resolve, 1500));
 
-    setIsSubmitting(false)
-    setSubmitStatus('success')
-    setFormData({ name: '', email: '', subject: '', message: '' })
+    setIsSubmitting(false);
+    setSubmitStatus("success");
+    setFormData({ name: "", email: "", subject: "", message: "" });
 
-    setTimeout(() => setSubmitStatus(null), 5000)
-  }
+    setTimeout(() => setSubmitStatus(null), 5000);
+  };
 
   const contactInfo = [
-    { icon: <FaEnvelope />, title: t('contact.email'), value: 'contact@example.com' },
-    { icon: <FaPhone />, title: t('contact.phone'), value: '+84 123 456 789' },
-    { icon: <FaMapMarkerAlt />, title: t('contact.address'), value: 'Hà Nội, Việt Nam' }
-  ]
+    {
+      icon: <FaEnvelope />,
+      title: t("contact.email"),
+      value: "kkoi.pm134@gmail.com",
+    },
+    { icon: <FaPhone />, title: t("contact.phone"), value: "+84 123 456 789" },
+    {
+      icon: <FaMapMarkerAlt />,
+      title: t("contact.address"),
+      value: "Đồng Nai, Việt Nam",
+    },
+  ];
 
   return (
     <section id="contact" className="py-20 lg:py-28 bg-gradient-main">
       <div className="container">
-        <h2 className="section-title">{t('contact.title')}</h2>
+        <h2 className="section-title">{t("contact.title")}</h2>
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16">
           <div className="animate-fade-in-up">
             <div className="space-y-8">
@@ -54,7 +75,9 @@ const Contact = () => {
                     {item.icon}
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-white">{item.title}</h3>
+                    <h3 className="text-lg font-semibold text-white">
+                      {item.title}
+                    </h3>
                     <p className="text-slate-400">{item.value}</p>
                   </div>
                 </div>
@@ -62,15 +85,24 @@ const Contact = () => {
             </div>
           </div>
 
-          <form className="card card-glow p-8 animate-fade-in-up" onSubmit={handleSubmit} style={{ animationDelay: '0.2s' }}>
+          <form
+            className="card card-glow p-8 animate-fade-in-up"
+            onSubmit={handleSubmit}
+            style={{ animationDelay: "0.2s" }}
+          >
             <div className="space-y-6">
               <div>
-                <label htmlFor="name" className="block text-sm font-medium text-slate-300 mb-2">{t('contact.name')}</label>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-medium text-slate-300 mb-2"
+                >
+                  {t("contact.name")}
+                </label>
                 <input
                   type="text"
                   id="name"
                   name="name"
-                  placeholder={t('contact.name')}
+                  placeholder={t("contact.name")}
                   value={formData.name}
                   onChange={handleChange}
                   required
@@ -78,12 +110,17 @@ const Contact = () => {
                 />
               </div>
               <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-300 mb-2">{t('contact.email')}</label>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-medium text-slate-300 mb-2"
+                >
+                  {t("contact.email")}
+                </label>
                 <input
                   type="email"
                   id="email"
                   name="email"
-                  placeholder={t('contact.email')}
+                  placeholder={t("contact.email")}
                   value={formData.email}
                   onChange={handleChange}
                   required
@@ -91,12 +128,17 @@ const Contact = () => {
                 />
               </div>
               <div>
-                <label htmlFor="subject" className="block text-sm font-medium text-slate-300 mb-2">{t('contact.subject')}</label>
+                <label
+                  htmlFor="subject"
+                  className="block text-sm font-medium text-slate-300 mb-2"
+                >
+                  {t("contact.subject")}
+                </label>
                 <input
                   type="text"
                   id="subject"
                   name="subject"
-                  placeholder={t('contact.subject')}
+                  placeholder={t("contact.subject")}
                   value={formData.subject}
                   onChange={handleChange}
                   required
@@ -104,12 +146,17 @@ const Contact = () => {
                 />
               </div>
               <div>
-                <label htmlFor="message" className="block text-sm font-medium text-slate-300 mb-2">{t('contact.message')}</label>
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-medium text-slate-300 mb-2"
+                >
+                  {t("contact.message")}
+                </label>
                 <textarea
                   id="message"
                   name="message"
-                  placeholder={t('contact.message')}
-                  rows="5"
+                  placeholder={t("contact.message")}
+                  rows={5}
                   value={formData.message}
                   onChange={handleChange}
                   required
@@ -121,15 +168,17 @@ const Contact = () => {
                 className="btn btn-primary w-full"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? t('contact.sending') : (
+                {isSubmitting ? (
+                  t("contact.sending")
+                ) : (
                   <>
-                    {t('contact.send')} <FaPaperPlane />
+                    {t("contact.send")} <FaPaperPlane />
                   </>
                 )}
               </button>
-              {submitStatus === 'success' && (
+              {submitStatus === "success" && (
                 <div className="text-center text-green-400 font-medium animate-fade-in">
-                  {t('contact.success')}
+                  {t("contact.success")}
                 </div>
               )}
             </div>
@@ -137,7 +186,7 @@ const Contact = () => {
         </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;

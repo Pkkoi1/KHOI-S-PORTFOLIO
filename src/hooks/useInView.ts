@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
-export default function useInView(options = { threshold: 0.15 }) {
-  const ref = useRef(null);
+export default function useInView(options: IntersectionObserverInit = { threshold: 0.15 }): [RefObject<HTMLDivElement>, boolean] {
+  const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {

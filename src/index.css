@@ -192,6 +192,37 @@
   @apply absolute rounded-full opacity-20 blur-3xl animate-float;
 }
 
+.hero-bubbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.7;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 5%, black 42%);
+  mask-image: linear-gradient(to bottom, transparent 5%, black 42%);
+}
+
+.hero-bubble {
+  position: absolute;
+  display: block;
+  border: 1px solid rgba(216, 180, 254, 0.52);
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.5), transparent 12%),
+    radial-gradient(circle at 35% 30%, rgba(192, 132, 252, 0.16), rgba(236, 72, 153, 0.04) 60%, rgba(255, 255, 255, 0.1));
+  box-shadow: inset -5px -6px 14px rgba(192, 132, 252, 0.12), 0 0 18px rgba(192, 132, 252, 0.13);
+  animation-name: heroBubbleFloat;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes heroBubbleFloat {
+  0% { transform: translate3d(0, 0, 0) scale(0.78); opacity: 0; }
+  12% { opacity: 0.72; }
+  82% { opacity: 0.42; }
+  100% { transform: translate3d(24px, -115vh, 0) scale(1.08); opacity: 0; }
+}
+
 /* Glow effects */
 .hero-interactive-grid {
   position: absolute;
@@ -221,9 +252,25 @@
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 140px));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 90px), 140px));
   justify-content: center;
   gap: 0.75rem;
+}
+
+@media (max-width: 639px) {
+  .section-title { @apply text-3xl mb-8; }
+  section[id] { scroll-margin-top: 4.5rem; }
+  .hero-interactive-grid { inset: -12px; background-size: 40px 40px; }
+}
+
+@media (max-width: 380px) {
+  .container { @apply px-3; }
+  .btn { @apply px-4 py-2.5 text-sm; }
+  .skill-chip { padding: .55rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bubble { animation: none; opacity: 0.3; }
 }
 
 .skill-chip {

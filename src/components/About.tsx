@@ -22,7 +22,7 @@ const About = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mt-12 animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
             <a
-              href="mailto:your-email@example.com"
+              href="mailto:kkoi.pm134@gmail.com"
               className="card card-glow group flex items-center gap-4 p-6"
               target="_blank"
               rel="noopener noreferrer"
@@ -32,12 +32,12 @@ const About = () => {
               </div>
               <div>
                 <span className="text-sm text-slate-400 block mb-1">{t('about.emailLabel')}</span>
-                <span className="text-lg font-medium text-white">your-email@example.com</span>
+                <span className="text-lg font-medium text-white">kkoi.pm134@gmail.com</span>
               </div>
             </a>
 
             <a
-              href="https://github.com/yourusername"
+              href="https://github.com/Pkkoi1"
               className="card card-glow group flex items-center gap-4 p-6"
               target="_blank"
               rel="noopener noreferrer"
@@ -47,7 +47,7 @@ const About = () => {
               </div>
               <div>
                 <span className="text-sm text-slate-400 block mb-1">{t('about.githubLabel')}</span>
-                <span className="text-lg font-medium text-white">github.com/yourusername</span>
+                <span className="text-lg font-medium text-white">github.com/Pkkoi1</span>
               </div>
             </a>
           </div>

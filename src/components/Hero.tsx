@@ -1,11 +1,22 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, type SyntheticEvent } from "react";
 import { FaArrowRight } from "react-icons/fa";
 import { useLanguage } from "../context/LanguageContext";
 
+const bubbles = [
+  { size: 34, left: "8%", bottom: "12%", delay: "0s", duration: "12s" },
+  { size: 58, left: "18%", bottom: "-8%", delay: "2s", duration: "16s" },
+  { size: 24, left: "31%", bottom: "5%", delay: "5s", duration: "11s" },
+  { size: 76, left: "43%", bottom: "-15%", delay: "1s", duration: "18s" },
+  { size: 42, left: "57%", bottom: "-5%", delay: "7s", duration: "14s" },
+  { size: 28, left: "69%", bottom: "8%", delay: "3s", duration: "12s" },
+  { size: 64, left: "81%", bottom: "-12%", delay: "6s", duration: "17s" },
+  { size: 36, left: "93%", bottom: "3%", delay: "4s", duration: "13s" },
+];
+
 const Hero = () => {
   const { t } = useLanguage();
-  const heroRef = useRef(null);
-  const gridRef = useRef(null);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const gridRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const hero = heroRef.current;
@@ -24,7 +35,7 @@ const Hero = () => {
       grid.style.setProperty("--grid-y", `${targetY}px`);
       frame = 0;
     };
-    const handlePointerMove = (event) => {
+    const handlePointerMove = (event: PointerEvent) => {
       const bounds = hero.getBoundingClientRect();
       const x = (event.clientX - bounds.left) / bounds.width - 0.5;
       const y = (event.clientY - bounds.top) / bounds.height - 0.5;
@@ -68,6 +79,22 @@ const Hero = () => {
       className="relative min-h-screen flex items-center justify-center pt-16 lg:pt-20 overflow-hidden bg-gradient-main"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="hero-bubbles" aria-hidden="true">
+          {bubbles.map((bubble, index) => (
+            <span
+              key={index}
+              className="hero-bubble"
+              style={{
+                width: bubble.size,
+                height: bubble.size,
+                left: bubble.left,
+                bottom: bubble.bottom,
+                animationDelay: bubble.delay,
+                animationDuration: bubble.duration,
+              }}
+            />
+          ))}
+        </div>
         <div
           ref={gridRef}
           className="hero-interactive-grid"
@@ -133,7 +160,7 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-radial from-primary-500/10 via-transparent to-pink-500/10 rounded-full blur-3xl animate-pulse-slow"></div>
               <div
                 className="relative aspect-square group"
-                style={{ width: "640px", maxWidth: "100%" }}
+                style={{ width: "min(100%, 28rem)" }}
               >
                 <div className="absolute inset-0 bg-gradient-to-br from-primary-500/20 to-pink-500/20 rounded-full blur-xl opacity-50"></div>
                 <div className="relative aspect-square rounded-full p-[4px] bg-gradient-to-br from-primary-400 via-pink-400 to-orange-400 hover:from-primary-300 hover:via-pink-300 hover:to-orange-300 transition-all duration-500 animate-gradient-shift bg-[length:200%_auto]">
@@ -142,9 +169,10 @@ const Hero = () => {
                       src="/avt-me.jpg"
                       alt="Profile"
                       className="w-full h-full object-cover rounded-full group-hover:scale-110 group-hover:rotate-2 transition-all duration-700 cursor-pointer"
-                      onError={(e) => {
-                        e.target.style.display = "none";
-                        e.target.nextElementSibling.style.display = "block";
+                      onError={(event: SyntheticEvent<HTMLImageElement>) => {
+                        event.currentTarget.style.display = "none";
+                        const fallback = event.currentTarget.nextElementSibling as HTMLElement | null;
+                        if (fallback) fallback.style.display = "block";
                       }}
                     />
                     <span className="hidden text-4xl font-bold text-primary-600">

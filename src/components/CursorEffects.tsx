@@ -9,9 +9,9 @@ const CursorEffects = () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     if (!finePointer.matches || reducedMotion.matches) return undefined
 
-    const handlePointerMove = (event) => {
+    const handlePointerMove = (event: PointerEvent) => {
       setCursor({ x: event.clientX, y: event.clientY })
-      setIsInteractive(Boolean(event.target.closest('a, button, [data-cursor-interactive]')))
+      setIsInteractive(event.target instanceof Element && Boolean(event.target.closest('a, button, [data-cursor-interactive]')))
     }
 
     window.addEventListener('pointermove', handlePointerMove)

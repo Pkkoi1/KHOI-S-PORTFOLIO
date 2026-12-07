@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import {
   FaBrain,
   FaBriefcase,
@@ -29,7 +30,9 @@ import {
 import useInView from '../hooks/useInView'
 import { useLanguage } from '../context/LanguageContext'
 
-const SkillItem = ({ skill, delay = 0 }) => {
+type Skill = { name: string; icon: ReactNode; color: string }
+type SkillItemProps = { skill: Skill; delay?: number }
+const SkillItem = ({ skill, delay = 0 }: SkillItemProps) => {
   const [ref, inView] = useInView({ threshold: 0.12 })
   return (
     <div
