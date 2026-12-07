@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { FaGithub } from 'react-icons/fa'
+import { FaGithub, FaImage } from 'react-icons/fa'
 import { useLanguage } from '../context/LanguageContext'
 
 const ProjectCard = ({ project, index, t }) => {
@@ -25,7 +25,7 @@ const ProjectCard = ({ project, index, t }) => {
     >
       <div className="project-image relative aspect-[16/9] overflow-hidden border-b border-dark-700 bg-gradient-to-br from-primary-500/15 via-dark-900 to-pink-500/15">
         <div className={`project-image-placeholder absolute inset-0 flex flex-col items-center justify-center gap-2 text-center text-slate-400 ${imageLoaded ? 'opacity-0' : 'opacity-100'}`}>
-          <span className="text-3xl" aria-hidden="true">＋</span>
+          <FaImage className="text-3xl" aria-hidden="true" />
           <span className="text-sm">{t('projects.imagePlaceholder')}</span>
           <span className="text-xs text-slate-500">{project.image}</span>
         </div>
@@ -39,6 +39,12 @@ const ProjectCard = ({ project, index, t }) => {
       <div className="p-6 bg-gradient-to-br from-primary-500/10 to-pink-500/10">
         <h3 className="text-xl font-semibold text-white mb-2">{project.title}</h3>
         <p className="text-slate-400">{t(project.descriptionKey)}</p>
+        {project.roleKey && (
+          <p className="mt-3 text-sm text-slate-300">
+            <span className="font-semibold text-primary-300">{t('projects.role')}: </span>
+            {t(project.roleKey)}
+          </p>
+        )}
       </div>
       <div className="p-6">
         <div className="flex flex-wrap gap-2 mb-6">
@@ -54,17 +60,27 @@ const ProjectCard = ({ project, index, t }) => {
 
 const projects = [
   {
+    title: 'StudyShare',
+    descriptionKey: 'projects.studyShareDescription',
+    roleKey: 'projects.studyShareRole',
+    image: '/images/projects/studyshare.jpg',
+    tags: ['ReactJS', 'Node.js', 'Tailwind CSS', 'MongoDB', 'Cloudinary', 'Docker', 'Ant Design', 'Render'],
+    codeLink: 'https://github.com/Pkkoi1',
+  },
+  {
     title: 'AppChat Sophy',
     descriptionKey: 'projects.appChatDescription',
+    roleKey: 'projects.appChatRole',
     image: '/images/projects/appchat-sophy.jpg',
-    tags: ['Chat', 'Frontend'],
+    tags: ['React Native', 'Node.js', 'MongoDB', 'Firebase', 'ZegoCloud', 'Cloudinary', 'Gemini AI'],
     codeLink: 'https://github.com/Pkkoi1/AppChat_Sophy',
   },
   {
     title: 'Green Veggies',
     descriptionKey: 'projects.greenVeggiesDescription',
+    roleKey: 'projects.greenVeggiesRole',
     image: '/images/projects/green-veggies.jpg',
-    tags: ['Grocery', 'E-commerce', 'Frontend'],
+    tags: ['Grocery', 'E-commerce', 'Admin Dashboard'],
     codeLink: 'https://github.com/Pkkoi1/GreenVeggies_FE',
   },
   {
@@ -73,13 +89,6 @@ const projects = [
     image: '/images/projects/n11-smile-shop.jpg',
     tags: ['Online Shop', 'Frontend'],
     codeLink: 'https://github.com/Pkkoi1/N11_SmileShope',
-  },
-  {
-    title: 'CheapShop Update',
-    descriptionKey: 'projects.cheapShopDescription',
-    image: '/images/projects/cheapshop-update.jpg',
-    tags: ['Online Shop', 'Frontend'],
-    codeLink: 'https://github.com/Pkkoi1/Edy_FE',
   },
 ]
 

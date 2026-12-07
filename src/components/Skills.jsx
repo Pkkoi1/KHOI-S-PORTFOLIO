@@ -47,7 +47,7 @@ const SkillItem = ({ skill, delay = 0 }) => {
 
 const skillGroups = [
   {
-    title: 'Programming Languages',
+    titleKey: 'skills.programmingLanguages',
     skills: [
       { name: 'HTML', icon: <SiHtml5 />, color: '#E34F26' },
       { name: 'CSS', icon: <SiCss />, color: '#1572B6' },
@@ -57,7 +57,7 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Frameworks & Libraries',
+    titleKey: 'skills.frameworks',
     skills: [
       { name: 'ReactJS', icon: <SiReact />, color: '#61DAFB' },
       { name: 'React Native', icon: <SiReact />, color: '#61DAFB' },
@@ -66,13 +66,13 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Back-end',
+    titleKey: 'skills.backend',
     skills: [
       { name: 'Node.js', icon: <SiNodedotjs />, color: '#5FA04E' },
     ],
   },
   {
-    title: 'Databases',
+    titleKey: 'skills.databases',
     skills: [
       { name: 'MongoDB', icon: <SiMongodb />, color: '#47A248' },
       { name: 'SQL Server', icon: <FaDatabase />, color: '#CC2927' },
@@ -80,7 +80,7 @@ const skillGroups = [
     ],
   },
   {
-    title: 'Tools',
+    titleKey: 'skills.tools',
     skills: [
       { name: 'Git', icon: <SiGit />, color: '#F05032' },
       { name: 'Postman', icon: <SiPostman />, color: '#FF6C37' },
@@ -91,7 +91,7 @@ const skillGroups = [
     ],
   },
   {
-    title: 'AI',
+    titleKey: 'skills.ai',
     skills: [
       { name: 'Gemini API integration', icon: <SiGoogle />, color: '#4285F4' },
       { name: 'AI chat agents', icon: <FaRobot />, color: '#A855F7' },
@@ -112,8 +112,8 @@ const Skills = () => {
         <h2 className="section-title">{t('skills.title')}</h2>
         <div className="space-y-8">
           {skillGroups.map((group) => (
-            <div key={group.title}>
-              <h3 className="mb-3 text-lg font-semibold text-slate-200">{group.title}</h3>
+            <div key={group.titleKey}>
+              <h3 className="mb-3 text-lg font-semibold text-slate-200">{t(group.titleKey)}</h3>
               <div className="skills-grid">
                 {group.skills.map((skill, index) => (
                   <SkillItem key={skill.name} skill={skill} delay={index * 0.06} />

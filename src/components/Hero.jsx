@@ -68,7 +68,11 @@ const Hero = () => {
       className="relative min-h-screen flex items-center justify-center pt-16 lg:pt-20 overflow-hidden bg-gradient-main"
     >
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div ref={gridRef} className="hero-interactive-grid" aria-hidden="true" />
+        <div
+          ref={gridRef}
+          className="hero-interactive-grid"
+          aria-hidden="true"
+        />
         <div
           className="particle w-96 h-96 top-1/4 left-1/4 bg-primary-500/20 animate-float"
           style={{ animationDelay: "0s" }}
@@ -91,7 +95,7 @@ const Hero = () => {
       <div className="container relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           <div className="text-center animate-fade-in-up">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-sm font-medium mb-6 animate-fade-in">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500/10 border border-primary-500/20 text-primary-400 text-lg font-medium mb-6 animate-fade-in">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-primary-500"></span>
@@ -99,9 +103,6 @@ const Hero = () => {
               {t("hero.greeting")}
             </div>
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-              <span className="gradient-text">
-                {t("hero.greeting").split(",")[0]}
-              </span>{" "}
               <span className="highlight">Phạm Đăng Khôi</span>
             </h1>
             <p className="text-xl sm:text-2xl text-slate-300 mb-4 font-medium gradient-text">
